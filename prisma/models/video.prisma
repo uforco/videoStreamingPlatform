@@ -1,0 +1,35 @@
+model Video {
+  id             String      @id @default(uuid())
+  videoId        String      @unique
+  categoryId     String      @db.Uuid
+  title          String
+  description    String?
+  originalName   String
+  // The name of the file as stored in the storage system (e.g., S3, local storage)
+  storedFileName String
+  storagePath    String
+  mimeType       String
+  sizeBytes      BigInt
+  status         VideoStatus @default(UPLOADING)
+  codec          String?
+  errorMessage   String?
+
+  thumbnail  String?
+  durationMs Int?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  category         Category          @relation(fields: [categoryId], references: [id])
+  videoChunks      VideoChunk[]
+  playbackSessions PlaybackSession[]
+}
+
+enum VideoStatus {
+  UPLOADING
+  PENDING
+  UPLOADED
+  QUEUED
+  PROCESSING
+  READY
+  FAILED
+}

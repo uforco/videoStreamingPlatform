@@ -1,0 +1,17 @@
+model PlaybackSession {
+  id      String @id @default(uuid())
+  videoId String @db.Uuid
+
+  status    PlaybackSessionStatus @default(ACTIVE)
+  startedAt DateTime              @default(now())
+  endedAt   DateTime?
+
+  createdAt DateTime @default(now())
+  video     Video    @relation(fields: [videoId], references: [id])
+}
+
+enum PlaybackSessionStatus {
+  ACTIVE
+  PAUSED
+  STOPPED
+}

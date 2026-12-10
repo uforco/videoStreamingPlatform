@@ -1,0 +1,15 @@
+model VideoChunk {
+  id           String @id @default(uuid())
+  videoId      String @db.Uuid
+  // The sequence number of the chunk, starting from 0 for the first chunk
+  sequence     Int
+  type         String
+  fileName     String
+  relativePath String
+  mimeType     String
+  sizeBytes    BigInt
+
+  createdAt DateTime @default(now())
+
+  video Video @relation(fields: [videoId], references: [id])
+}
