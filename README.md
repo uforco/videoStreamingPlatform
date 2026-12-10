@@ -1345,3 +1345,5 @@ Browser
 **Core rule:** PostgreSQL stores metadata, `store/` holds durable media
 files, FFmpeg generates the fragments, Kafka transports their binary
 bytes, and WebSocket delivers them to the correct viewer.
+
+For the complete implementation and code, read [`docs/WEBSOCKET.md`](docs/WEBSOCKET.md), [`docs/KAFKA.md`](docs/KAFKA.md), [`docs/FFMPEG.md`](docs/FFMPEG.md).
