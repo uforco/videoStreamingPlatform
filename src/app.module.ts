@@ -4,6 +4,8 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { DatabaseModule } from './config/database/database.module.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { VideoModule } from './video/video.module.js';
+import { MoveModule } from './move/move.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -28,6 +30,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       }),
     }),
     DatabaseModule,
+    VideoModule,
+    MoveModule,
   ],
   controllers: [AppController],
   providers: [AppService],
