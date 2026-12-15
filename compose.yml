@@ -1,8 +1,32 @@
 services:
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: video_streaming_platform_app:latest
+    container_name: video_streaming_platform_app
+    profiles:
+      - test
+      - app
+    environment:
+      # DATABASE_URL: postgresql://postgres:postgres@db:5432/video_streaming_platform?schema=public
+      DATABASE_URL: ${DATABASE_URL}
+      OBSERVE_APP_KEY: ${OBSERVE_APP_KEY}
+      OBSERVE_APP_SECRET: ${OBSERVE_APP_SECRET}
+    ports:
+      - '${APP_PORT}:3000'
+    depends_on:
+      - db
+    networks:
+      - video_streaming_network
+
+  
   db:
     image: postgres:17-alpine3.23
     container_name: video_streaming_db
     profiles:
+      - test
       - dev
       - db
     environment:

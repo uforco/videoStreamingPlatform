@@ -1,6 +1,6 @@
 model VideoChunk {
   id           String @id @default(uuid())
-  videoId      String @db.Uuid
+  videoId      String
   // The sequence number of the chunk, starting from 0 for the first chunk
   sequence     Int
   type         String

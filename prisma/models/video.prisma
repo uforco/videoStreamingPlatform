@@ -1,7 +1,7 @@
 model Video {
-  id             String      @id @default(uuid())
+  id             String      @id @unique @default(uuid())
   videoId        String      @unique
-  categoryId     String      @db.Uuid
+  categoryId     String
   title          String
   description    String?
   originalName   String

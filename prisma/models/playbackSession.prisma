@@ -1,6 +1,6 @@
 model PlaybackSession {
   id      String @id @default(uuid())
-  videoId String @db.Uuid
+  videoId String
 
   status    PlaybackSessionStatus @default(ACTIVE)
   startedAt DateTime              @default(now())

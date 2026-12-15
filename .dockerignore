@@ -1,0 +1,37 @@
+# Ignore the following directories and files for AI agents
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Ignore the following files and directories application-wide
+node_modules/
+dist/
+generated/
+home/
+.vscode/
+.oxlint/
+.oxlint.json
+.prettierrrc
+.prettierignore
+
+# Ignore the following markdown files and directories and docs
+docs/
+AGENTS.md
+CLAUDE.md
+README.md
+
+# Ignore the following git-related files
+.git/
+.gitignore
+.gitmodules
+.gitattributes
+
+# Ignore the following docker-related files
+Dockerfile
+.dockerignore
+compose.yaml
+
+# Ignore the following environment files
+.env
+.env.*
