@@ -1,4 +1,4 @@
-model Category {
+model MoveName {
   id        String   @id @unique @default(uuid())
   name      String   @unique
   createdAt DateTime @default(now())

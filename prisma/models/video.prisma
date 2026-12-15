@@ -10,7 +10,7 @@ model Video {
   storagePath    String
   mimeType       String
   sizeBytes      BigInt
-  status         VideoStatus @default(UPLOADING)
+  status         VideoStatus @default(PENDING)
   codec          String?
   errorMessage   String?
 
@@ -19,7 +19,7 @@ model Video {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  category         Category          @relation(fields: [categoryId], references: [id])
+  moveName         MoveName          @relation(fields: [categoryId], references: [id])
   videoChunks      VideoChunk[]
   playbackSessions PlaybackSession[]
 }
