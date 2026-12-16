@@ -1,7 +1,16 @@
 model Movie {
-  id        String   @id @unique @default(uuid())
-  name      String   @unique
+  id          String  @id @unique @default(uuid())
+  name        String  @unique
+  flagName    String  @unique
+  // movie info
+  thumbnail   String?
+  description String?
+  rootPath    String
+  storagePath String
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   videos    Video[]
+
+  @@index([flagName], map: "idx_movie_name")
 }

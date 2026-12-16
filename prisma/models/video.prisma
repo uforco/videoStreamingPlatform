@@ -1,25 +1,24 @@
 model Video {
-  id             String      @id @unique @default(uuid())
-  videoId        String      @unique
-  movieId        String
-  title          String
-  description    String?
-  originalName   String
+  id               String      @id @unique @default(uuid())
+  videoId          String      @unique
+  movieId          String
+  // video chepterInfo
+  chepterNumber    Int?
+  chepterTitle     String?
+  chepterThumbnail String?
   // The name of the file as stored in the storage system (e.g., S3, local storage)
-  storedFileName String
-  storagePath    String
-  mimeType       String
-  sizeBytes      BigInt
-  status         VideoStatus @default(PENDING)
-  codec          String?
-  errorMessage   String?
+  storedFileName   String
+  mimeType         String
+  sizeBytes        BigInt
+  status           VideoStatus @default(PENDING)
+  codec            String?
+  errorMessage     String?
+  durationMs       Int?
+  // create a time
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
 
-  thumbnail  String?
-  durationMs Int?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  movie  Movie @relation(fields: [movieId], references: [id])
+  movie            Movie             @relation(fields: [movieId], references: [id])
   videoChunks      VideoChunk[]
   playbackSessions PlaybackSession[]
 }
