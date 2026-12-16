@@ -7,7 +7,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 // import { PrismaClient } from "../../generated/prisma/client";
-import { PrismaClient } from "../../../generated/client.js";
+import { PrismaClient } from '../../../generated/client.js';
 
 @Injectable()
 export class DatabaseService
@@ -24,17 +24,24 @@ export class DatabaseService
   async onModuleInit() {
     try {
       await this.$connect();
+      await this.$queryRaw`SELECT 1`;
+      this.logger.log('Database connected successfully');
     } catch (error) {
-      // (error);
-      this.logger.error(error);
+      this.logger.fatal(
+        'Database connection failed. Server cannot start.',
+        error instanceof Error ? error.stack : String(error),
+      );
+      process.exit(1);
     }
   }
+  
   async onModuleDestroy() {
     try {
       await this.$disconnect();
+      this.logger.log('Database disconnected');
     } catch (error) {
       // (error);
-      this.logger.error(error);
+      this.logger.fatal('Database disconnection failed.');
     }
   }
 }

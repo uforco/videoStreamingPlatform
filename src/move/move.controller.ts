@@ -1,15 +1,33 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseInterceptors,
+  UploadedFile,
+} from '@nestjs/common';
 import { MoveService } from './move.service.js';
 import { CreateMoveDto } from './dto/create-move.dto.js';
 import { UpdateMoveDto } from './dto/update-move.dto.js';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBody, ApiConsumes } from '@nestjs/swagger';
 
 @Controller('move')
 export class MoveController {
   constructor(private readonly moveService: MoveService) {}
 
-  @Post()
-  create(@Body() createMoveDto: CreateMoveDto) {
-    return this.moveService.create(createMoveDto);
+  @Post('upload')
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ type: CreateMoveDto })
+  @UseInterceptors(FileInterceptor('thumbnail'))
+  create(
+    @UploadedFile() thumbnail: Express.Multer.File,
+    @Body() createMoveDto: CreateMoveDto,
+  ) {
+    return this.moveService.create(createMoveDto, thumbnail);
   }
 
   @Get()

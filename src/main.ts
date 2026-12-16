@@ -2,10 +2,9 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import swaggerConfig from './config/swagger/index.js';
 
-
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, {
-    instrument: ObserveInstrument,
+    // instrument: ObserveInstrument,
   });
   app.enableCsrfProtection();
 

@@ -1,6 +1,6 @@
 model Video {
-  id               String      @id @unique @default(uuid())
-  videoId          String      @unique
+  id               String            @id @unique @default(uuid())
+  videoId          String            @unique
   movieId          String
   // video chepterInfo
   chepterNumber    Int?
@@ -10,14 +10,14 @@ model Video {
   storedFileName   String
   mimeType         String
   sizeBytes        BigInt
-  status           VideoStatus @default(PENDING)
+  status           VideoStatus       @default(PENDING)
   codec            String?
   errorMessage     String?
   durationMs       Int?
   // create a time
-  createdAt        DateTime    @default(now())
-  updatedAt        DateTime    @updatedAt
-
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  // relation tb
   movie            Movie             @relation(fields: [movieId], references: [id])
   videoChunks      VideoChunk[]
   playbackSessions PlaybackSession[]
