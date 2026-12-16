@@ -1,7 +1,7 @@
 model Video {
   id             String      @id @unique @default(uuid())
   videoId        String      @unique
-  categoryId     String
+  movieId        String
   title          String
   description    String?
   originalName   String
@@ -19,7 +19,7 @@ model Video {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  moveName         MoveName          @relation(fields: [categoryId], references: [id])
+  movie  Movie @relation(fields: [movieId], references: [id])
   videoChunks      VideoChunk[]
   playbackSessions PlaybackSession[]
 }
