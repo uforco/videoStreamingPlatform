@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { MoveController } from './move.controller';
-import { MoveService } from './move.service';
+import { MoveController } from './movie.controller.js';
+import { MoveService } from './movie.service.js';
 
 describe('MoveController', () => {
   let controller: MoveController;

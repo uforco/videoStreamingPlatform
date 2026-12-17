@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { MoveService } from './move.service';
+import { MoveService } from './movie.service.js';
 
 describe('MoveService', () => {
   let service: MoveService;

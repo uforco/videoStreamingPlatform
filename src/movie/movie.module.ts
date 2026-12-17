@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { MoveService } from './move.service.js';
-import { MoveController } from './move.controller.js';
+import { MoveService } from './movie.service.js';
+import { MoveController } from './movie.controller.js';
 import { StoreConfigModule } from '../lib/store-config/store-config.module.js';
 
 @Module({

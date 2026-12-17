@@ -9,13 +9,13 @@ import {
   UseInterceptors,
   UploadedFile,
 } from '@nestjs/common';
-import { MoveService } from './move.service.js';
+import { MoveService } from './movie.service.js';
 import { CreateMoveDto } from './dto/create-move.dto.js';
 import { UpdateMoveDto } from './dto/update-move.dto.js';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes } from '@nestjs/swagger';
 
-@Controller('move')
+@Controller('movie')
 export class MoveController {
   constructor(private readonly moveService: MoveService) {}
 
@@ -27,9 +27,7 @@ export class MoveController {
     @UploadedFile() thumbnail: Express.Multer.File,
     @Body() createMoveDto: CreateMoveDto,
   ) {
-    console.log(createMoveDto, thumbnail);
-    // return this.moveService.create(createMoveDto, thumbnail);
-    return 'test';
+    return this.moveService.create(createMoveDto, thumbnail);
   }
 
   @Get()

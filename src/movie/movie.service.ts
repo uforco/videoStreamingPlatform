@@ -7,9 +7,7 @@ import {
 import { CreateMoveDto } from './dto/create-move.dto.js';
 import { UpdateMoveDto } from './dto/update-move.dto.js';
 import { DatabaseService as PrismaService } from '../config/database/database.service.js';
-import { randomUUID } from 'crypto';
-import { cwd } from 'process';
-import { mkdir } from 'fs/promises';
+
 import {
   rootpath,
   StoreConfigService,
@@ -82,8 +80,9 @@ export class MoveService {
     });
   }
 
-  findAll() {
-    return `This action returns all move`;
+  async findAll() {
+    const allVideoList = await this.prisma.movie.findMany();
+    return allVideoList;
   }
 
   findOne(id: number) {
