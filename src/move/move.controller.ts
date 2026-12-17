@@ -27,7 +27,9 @@ export class MoveController {
     @UploadedFile() thumbnail: Express.Multer.File,
     @Body() createMoveDto: CreateMoveDto,
   ) {
-    return this.moveService.create(createMoveDto, thumbnail);
+    console.log(createMoveDto, thumbnail);
+    // return this.moveService.create(createMoveDto, thumbnail);
+    return 'test';
   }
 
   @Get()

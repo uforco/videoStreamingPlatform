@@ -74,16 +74,16 @@ export class MoveService {
     // thumbnail.originalname = `${flagName}_${randomUUID()}`
   }
 
-  findAll() {
-    return `This action returns all move`;
-  }
-
   async findByflagName(flagName: string) {
     return await this.prisma.movie.findFirst({
       where: {
         flagName,
       },
     });
+  }
+
+  findAll() {
+    return `This action returns all move`;
   }
 
   findOne(id: number) {

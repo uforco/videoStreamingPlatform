@@ -5,6 +5,7 @@ import { UpdateVideoDto } from './dto/update-video.dto.js';
 @Injectable()
 export class VideoService {
   create(createVideoDto: CreateVideoDto) {
+    console.log(createVideoDto);
     return 'This action adds a new video';
   }
 
