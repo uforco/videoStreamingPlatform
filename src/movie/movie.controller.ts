@@ -30,6 +30,12 @@ export class MoveController {
     return this.moveService.create(createMoveDto, thumbnail);
   }
 
+  // like name based movie find out by this api search
+  @Get('search/:name')
+  likeNameSearch(@Param('name') name: string) {
+    return this.moveService.likeNameSearch(name);
+  }
+
   @Get()
   findAll() {
     return this.moveService.findAll();

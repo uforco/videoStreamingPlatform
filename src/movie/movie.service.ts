@@ -21,8 +21,16 @@ export class MoveService {
     private readonly storeConfigService: StoreConfigService,
   ) {}
 
-  movieFlagName(flagName: string) {
+  private movieFlagName(flagName: string) {
     return flagName.toLowerCase().replace(/ /g, '-');
+  }
+
+  private async findByflagUniqeName(flagName: string) {
+    return await this.prisma.movie.findFirst({
+      where: {
+        flagName,
+      },
+    });
   }
 
   async create(
@@ -32,7 +40,7 @@ export class MoveService {
     const flagName = this.movieFlagName(createMoveDto.name);
 
     // check movie is already exist
-    const existsMovie = await this.findByflagName(flagName);
+    const existsMovie = await this.findByflagUniqeName(flagName);
     if (existsMovie) throw new ConflictException('movie already exist');
 
     // check store and create
@@ -72,16 +80,50 @@ export class MoveService {
     // thumbnail.originalname = `${flagName}_${randomUUID()}`
   }
 
-  async findByflagName(flagName: string) {
-    return await this.prisma.movie.findFirst({
+  async likeNameSearch(search: string) {
+    const searchResult = await this.prisma.movie.findMany({
       where: {
-        flagName,
+        OR: [
+          {
+            name: {
+              contains: search,
+              mode: 'insensitive',
+            },
+          },
+          {
+            flagName: {
+              contains: search,
+              mode: 'insensitive',
+            },
+          },
+        ],
+      },
+      orderBy: {
+        name: 'asc',
+      },
+      select: {
+        id: true,
+        name: true,
+        thumbnail: true,
       },
     });
+
+    return searchResult;
   }
 
   async findAll() {
-    const allVideoList = await this.prisma.movie.findMany();
+    const allVideoList = await this.prisma.movie.findMany({
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        thumbnail: true,
+        createdAt: true,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
     return allVideoList;
   }
 
