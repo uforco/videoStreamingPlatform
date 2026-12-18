@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { randomUUID } from 'crypto';
 import { access, mkdir } from 'fs/promises';
 import { cwd } from 'process';
 
@@ -44,6 +45,8 @@ export class StoreConfigService {
       // create local store path if not exist with RootPath
       await this.createLocalStorePath(storePathUrl);
       // create local store path if not exist with storagePath
+      // create pathName Idintify uuid
+      storePath.pathName = `${storePath.pathName}_${randomUUID()}`;
       await this.createLocalStorePath(storePathUrl + '/' + storePath.pathName);
       return {
         rootPath: storePath.rootPath,

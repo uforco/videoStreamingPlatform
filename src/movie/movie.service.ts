@@ -38,7 +38,7 @@ export class MoveService {
     // check store and create
     const path = await this.storeConfigService.storePath({
       rootPath: rootpath.localStorePath,
-      pathName: 'test',
+      pathName: flagName,
     });
     if (!path) {
       this.logger.error(
