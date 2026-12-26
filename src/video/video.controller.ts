@@ -36,8 +36,7 @@ export class VideoController {
     return this.videoService.create(createVideoDto);
   }
 
-  // chunk upload system
-
+  // chunk upload system start
   @Post('chunk_upload')
   @ApiConsumes('multipart/form-data')
   @ApiBody({
@@ -82,6 +81,14 @@ export class VideoController {
     // console.log(chunk, dto);
     // return { message: 'Chunk uploaded successfully' };
   }
+
+  @Post('chunk_upload/complete')
+  async completeUpload(@Body() body: { uploadId: string }) {
+    const { uploadId } = body;
+    return this.uploadVideoChunkService.mergeChunks(uploadId);
+  }
+
+   // chunk upload system end
 
   @Get()
   findAll() {
