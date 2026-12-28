@@ -43,7 +43,7 @@ export class MoveController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.moveService.findOne(+id);
+    return this.moveService.findOne(id);
   }
 
   @Patch(':id')

@@ -116,6 +116,7 @@ export class MoveService {
       select: {
         id: true,
         name: true,
+        flagName: true,
         description: true,
         thumbnail: true,
         createdAt: true,
@@ -127,8 +128,11 @@ export class MoveService {
     return allVideoList;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} move`;
+  async findOne(id: string) {
+    const searchResult = await this.prisma.movie.findFirst({
+      where: { id },
+    });
+    return searchResult;
   }
 
   update(id: number, updateMoveDto: UpdateMoveDto) {
