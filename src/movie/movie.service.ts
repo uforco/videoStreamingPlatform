@@ -73,6 +73,14 @@ export class MoveService {
       },
     });
 
+    console.log({
+      name: createMoveDto.name,
+      flagName,
+      description: createMoveDto.description ?? null,
+      videotype,
+      ...path,
+    });
+
     // data inser seccessfully then return movie table uuid -
     // TODO: [*** this function call worker thread ***]
     // after work to upload movie thumbnail this function area call
@@ -167,6 +175,10 @@ export class MoveService {
       ...privaoutData,
       ...updateMoveDto,
     };
+    const videotype: Videotype =
+      updateMoveDto.videotype === Videotype.SERIES
+        ? Videotype.SERIES
+        : Videotype.SINGLE;
 
     const update = await this.prisma.movie.update({
       where: { id },
@@ -174,6 +186,10 @@ export class MoveService {
         name,
         flagName,
         description: description ?? null,
+        videotype,
+      },
+      include: {
+        videos: true,
       },
     });
 

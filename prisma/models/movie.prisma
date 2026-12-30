@@ -6,6 +6,7 @@ model Movie {
   thumbnail   String?
   videotype   Videotype
   description String?
+  // The name of the file as stored in the storage system (e.g., S3, local storage)
   rootPath    String
   storagePath String
 

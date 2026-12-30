@@ -4,8 +4,11 @@ import { UpdateVideoDto } from './dto/update-video.dto.js';
 
 @Injectable()
 export class VideoService {
-  create(createVideoDto: CreateVideoDto) {
-    console.log(createVideoDto);
+  create(
+    createVideoDto: CreateVideoDto,
+    chepterThumbnail: Express.Multer.File | null | undefined,
+  ) {
+    console.log(createVideoDto, chepterThumbnail);
     return 'This action adds a new video';
   }
 

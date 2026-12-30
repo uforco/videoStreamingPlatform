@@ -5,6 +5,16 @@ import { Type } from 'class-transformer';
 export class CreateVideoDto {
   @ApiProperty({
     required: false,
+    type: String,
+    example: '8475-v34857-v348576-48v57y',
+    description: 'this is a movie db table uuid',
+  })
+  @IsNotEmpty({ message: 'Movie ID is required' })
+  @IsString()
+  movieId?: string;
+
+  @ApiProperty({
+    required: false,
     type: Number,
     example: 1,
     description: 'Chapter number',
@@ -34,23 +44,6 @@ export class CreateVideoDto {
   @IsOptional()
   @IsString()
   chepterThumbnail?: string;
-
-  @ApiProperty({
-    required: true,
-    type: String,
-    example: 'video_173456789.mp4',
-    description: 'Stored video filename',
-  })
-  @IsString()
-  @IsNotEmpty()
-  storedFileName!: string;
-
-  @ApiProperty({
-    type: 'string',
-    format: 'binary',
-  })
-  @IsNotEmpty()
-  videoFile: Express.Multer.File;
 }
 
 // export class CreateVideoDto extends UploadVideoDto {

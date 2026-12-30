@@ -30,10 +30,13 @@ export class VideoController {
 
   @Post()
   @ApiConsumes('multipart/form-data')
-  @UseInterceptors(FileInterceptor('video'))
+  @UseInterceptors(FileInterceptor('chepterThumbnail'))
   @ApiBody({ type: CreateVideoDto })
-  create(@Body() createVideoDto: CreateVideoDto) {
-    return this.videoService.create(createVideoDto);
+  create(
+    @Body() createVideoDto: CreateVideoDto,
+    @UploadedFile() chepterThumbnail: Express.Multer.File,
+  ) {
+    return this.videoService.create(createVideoDto, chepterThumbnail);
   }
 
   // chunk upload system start
@@ -88,7 +91,7 @@ export class VideoController {
     return this.uploadVideoChunkService.mergeChunks(uploadId);
   }
 
-   // chunk upload system end
+  // chunk upload system end
 
   @Get()
   findAll() {
