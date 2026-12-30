@@ -30,6 +30,18 @@ export class MoveController {
     return this.moveService.create(createMoveDto, thumbnail);
   }
 
+  @Patch('update/:id')
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ type: UpdateMoveDto })
+  @UseInterceptors(FileInterceptor('thumbnail'))
+  update(
+    @Param('id') id: string,
+    @Body() updateMoveDto: UpdateMoveDto,
+    @UploadedFile() thumbnail: Express.Multer.File,
+  ) {
+    return this.moveService.update(id, updateMoveDto, thumbnail);
+  }
+
   // like name based movie find out by this api search
   @Get('search/:name')
   likeNameSearch(@Param('name') name: string) {
@@ -44,11 +56,6 @@ export class MoveController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.moveService.findOne(id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateMoveDto: UpdateMoveDto) {
-    return this.moveService.update(+id, updateMoveDto);
   }
 
   @Delete(':id')

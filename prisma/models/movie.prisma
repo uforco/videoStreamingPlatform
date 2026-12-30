@@ -1,9 +1,10 @@
 model Movie {
-  id          String  @id @unique @default(uuid())
-  name        String  @unique
-  flagName    String  @unique
+  id          String    @id @unique @default(uuid())
+  name        String    @unique
+  flagName    String    @unique
   // movie info
   thumbnail   String?
+  videotype   Videotype
   description String?
   rootPath    String
   storagePath String
@@ -13,4 +14,9 @@ model Movie {
   videos    Video[]
 
   @@index([flagName], map: "idx_movie_name")
+}
+
+enum Videotype {
+  SINGLE
+  SERIES
 }

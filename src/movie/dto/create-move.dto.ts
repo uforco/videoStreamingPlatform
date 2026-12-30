@@ -23,6 +23,16 @@ export class CreateMoveDto {
   thumbnail?: Express.Multer.File;
 
   @ApiProperty({
+    required: true,
+    type: String,
+    description: 'The videotype of the Movie',
+    example: 'movie',
+  })
+  @IsString()
+  @IsNotEmpty()
+  videotype: string;
+
+  @ApiProperty({
     required: false,
     type: String,
     description: 'The description of the Movie',

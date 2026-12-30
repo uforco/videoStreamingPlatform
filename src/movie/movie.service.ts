@@ -3,6 +3,7 @@ import {
   Injectable,
   InternalServerErrorException,
   Logger,
+  NotFoundException,
 } from '@nestjs/common';
 import { CreateMoveDto } from './dto/create-move.dto.js';
 import { UpdateMoveDto } from './dto/update-move.dto.js';
@@ -12,6 +13,7 @@ import {
   rootpath,
   StoreConfigService,
 } from '../lib/store-config/store-config.service.js';
+import { Videotype } from '../../generated/enums.js';
 
 @Injectable()
 export class MoveService {
@@ -56,11 +58,17 @@ export class MoveService {
     }
 
     // inser data with db
+    const videotype: Videotype =
+      createMoveDto.videotype === Videotype.SERIES
+        ? Videotype.SERIES
+        : Videotype.SINGLE;
+
     const createMovie = await this.prisma.movie.create({
       data: {
         name: createMoveDto.name,
         flagName,
         description: createMoveDto.description ?? null,
+        videotype,
         ...path,
       },
     });
@@ -81,6 +89,7 @@ export class MoveService {
   }
 
   async likeNameSearch(search: string) {
+    console.log(search);
     const searchResult = await this.prisma.movie.findMany({
       where: {
         OR: [
@@ -131,12 +140,47 @@ export class MoveService {
   async findOne(id: string) {
     const searchResult = await this.prisma.movie.findFirst({
       where: { id },
+      include: {
+        videos: true,
+      },
     });
     return searchResult;
   }
 
-  update(id: number, updateMoveDto: UpdateMoveDto) {
-    return `This action updates a #${id} move`;
+  async update(
+    id: string,
+    updateMoveDto: UpdateMoveDto,
+    thumbnailFile: Express.Multer.File,
+  ) {
+    const privaoutData = await this.findOne(id);
+    if (!privaoutData) throw new NotFoundException('movie not found');
+    if (updateMoveDto.name) {
+      privaoutData.flagName = this.movieFlagName(updateMoveDto.name);
+    }
+    //TODO: this area upload thumbnail image and update db
+    if (thumbnailFile) {
+      // (id, thumbnailFile) => void
+    }
+    //TODO: use concurrency this function sent paramiter with Movie Table Id and thumbnail image file: (id, file) => void
+
+    const { name, flagName, description } = {
+      ...privaoutData,
+      ...updateMoveDto,
+    };
+
+    const update = await this.prisma.movie.update({
+      where: { id },
+      data: {
+        name,
+        flagName,
+        description: description ?? null,
+      },
+    });
+
+    return {
+      message: 'update success',
+      data: update,
+    };
   }
 
   remove(id: number) {
